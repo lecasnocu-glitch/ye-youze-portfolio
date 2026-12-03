@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叶有泽 · AIGC 影像与品牌内容 / Ye Youze</title>
+<meta name="description" content="叶有泽，成都。AIGC 影像生成、品牌视觉全案、3D 互动开发与内容策划。用 AI 把冷机器讲成有人看完的故事。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23B23A2A'/%3E%3Ctext x='32' y='46' font-size='40' fill='%23F7F4EE' text-anchor='middle' font-family='serif'%3E%E5%8F%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;900&family=Noto+Sans+SC:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --paper:#F2EFE9;
+  --paper-2:#E9E5DC;
+  --ink:#17181A;
+  --ink-2:#3A3B3D;
+  --grey:#8A867E;
+  --line:rgba(23,24,26,.14);
+  --red:#B23A2A;
+  --celadon:#7C8F84;
+  --deep:#111214;
+  --deep-2:#1B1D1F;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;
+  font-size:15px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:var(--paper)}
+
+/* 双语：只按 html[lang] 隐藏，元素自身 display 不动 */
+html[lang="zh"] .en{display:none}
+html[lang="en"] .zh{display:none}
+
+/* 进度条 */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--red);z-index:120;transition:width .1s linear}
+
+/* 顶栏 */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--pad);
+  mix-blend-mode:normal;
+  transition:background .4s,backdrop-filter .4s,padding .4s;
+}
+header.solid{background:rgba(242,239,233,.88);backdrop-filter:blur(12px);padding:14px var(--pad);border-bottom:1px solid var(--line)}
+header.dark{background:rgba(17,18,20,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);color:var(--paper)}
+.brand{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.18em}
+.brand em{font-family:var(--display);font-style:italic;font-weight:400;font-size:17px;letter-spacing:0;color:var(--grey);margin-left:10px}
+nav.top{display:flex;gap:26px;font-size:11px;letter-spacing:.16em;color:var(--ink-2)}
+header.dark nav.top{color:rgba(242,239,233,.7)}
+nav.top a{position:relative;padding-bottom:2px}
+nav.top a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;transition:width .35s}
+nav.top a:hover::after{width:100%}
+.lang{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;cursor:pointer;border:1px solid currentColor;border-radius:40px;padding:5px 12px;opacity:.75;transition:.3s;background:none;color:inherit;font-family:var(--sans)}
+.lang:hover{opacity:1}
+@media(max-width:820px){
+  nav.top{display:none}
+  header{background:linear-gradient(rgba(242,239,233,.94),rgba(242,239,233,0));padding-bottom:38px}
+  header.solid{background:rgba(242,239,233,.94);padding-bottom:14px}
+  header.dark{background:rgba(17,18,20,.94);padding-bottom:14px}
+  .brand{font-size:14px}
+}
+
+/* ============ HERO ============ */
+.hero{min-height:88vh;display:grid;grid-template-columns:1fr 1.05fr;position:relative;overflow:hidden}
+.hero-l{padding:0 0 0 var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero-tag{font-size:10.5px;letter-spacing:.3em;color:var(--grey);margin-bottom:auto;padding-top:110px}
+.hero-name{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(64px,9.2vw,132px);line-height:1.02;letter-spacing:.02em;
+  margin:0 auto;
+}
+.hero-name .dot{color:var(--red)}
+.hero-sub{margin-top:auto;padding-bottom:64px;max-width:420px}
+.hero-sub .k{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.5;color:var(--ink);display:block;margin-bottom:12px}
+.hero-sub p{font-size:13px;color:var(--ink-2);line-height:2}
+.hero-sub .rule{width:44px;height:1px;background:var(--red);margin:18px 0}
+.hero-r{position:relative;background:var(--paper-2);overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;filter:contrast(1.03) saturate(.92) brightness(.99)}
+.hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,26,0) 70%,rgba(23,24,26,.55) 100%)}
+.seal{position:absolute;right:6.5vw;bottom:9vh;z-index:3;width:72px;height:72px;background:var(--red);color:#F7F4EE;font-family:var(--serif);font-weight:600;font-size:26px;display:flex;align-items:center;justify-content:center;letter-spacing:0;transform:rotate(-4deg);box-shadow:0 2px 18px rgba(178,58,42,.28)}
+.seal span{writing-mode:vertical-rl;letter-spacing:.1em}
+.scroll-hint{position:absolute;left:var(--pad);bottom:26px;font-size:10px;letter-spacing:.28em;color:var(--grey);display:flex;align-items:center;gap:10px}
+.scroll-hint i{display:block;width:1px;height:34px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;background:var(--red);animation:drop 2.4s infinite}
+@keyframes drop{0%{top:-34px}60%{top:34px}100%{top:34px}}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .hero-l{padding:110px 24px 0;order:2}
+  .hero-r{order:1;height:52vh}
+  .hero-name{writing-mode:horizontal-tb;font-size:15vw;letter-spacing:.08em;margin:0}
+  .hero-tag{padding-top:0;margin-bottom:18px}
+  .hero-sub{padding-bottom:44px;margin-top:28px}
+  .scroll-hint{display:none}
+  .seal{width:56px;height:56px;font-size:20px;right:24px;bottom:auto;top:calc(52vh - 28px)}
+}
+
+/* ============ 通用版式 ============ */
+section{padding:clamp(80px,11vh,150px) var(--pad);position:relative}
+.eyebrow{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(36px,6vh,64px)}
+.eyebrow .num{font-family:var(--display);font-style:italic;font-size:13px;color:var(--red);letter-spacing:.1em}
+.eyebrow .cn{font-family:var(--serif);font-size:13px;letter-spacing:.24em;color:var(--ink-2)}
+.eyebrow .en2{font-size:10px;letter-spacing:.24em;color:var(--grey)}
+.eyebrow .ln{flex:1;height:1px;background:var(--line);align-self:center}
+h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:1.36;letter-spacing:.02em;max-width:16em}
+h2.big em{font-style:normal;color:var(--red)}
+.lede{font-size:14.5px;line-height:2.1;color:var(--ink-2);max-width:46em;margin-top:28px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 01 一页读懂 ============ */
+#about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,7vw,120px);align-items:start}
+.stats{border-top:1px solid var(--line)}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.stat .v{font-family:var(--display);font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.01em}
+.stat .v small{font-family:var(--serif);font-size:12px;letter-spacing:.1em;margin-left:6px;color:var(--grey)}
+.stat .t{text-align:right;font-size:12px;color:var(--grey);line-height:1.6;max-width:9em}
+.about-note{margin-top:38px;font-size:12.5px;line-height:2.1;color:var(--grey);border-left:1px solid var(--red);padding-left:18px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:44px}}
+
+/* ============ 02 能力 ============ */
+#cap{background:var(--paper-2)}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cap{background:var(--paper-2);padding:clamp(22px,3vw,38px);transition:background .4s}
+.cap:hover{background:var(--paper)}
+.cap .n{font-family:var(--display);font-style:italic;font-size:13px;color:var(--red);margin-bottom:26px}
+.cap h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;margin-bottom:14px;letter-spacing:.02em}
+.cap p{font-size:12.5px;line-height:2;color:var(--ink-2)}
+.cap .tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.cap .tags span{font-size:10px;letter-spacing:.06em;border:1px solid var(--line);padding:3px 8px;color:var(--grey)}
+@media(max-width:1080px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cap-grid{grid-template-columns:1fr}}
+
+/* ============ 案例 ============ */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(50px,8vh,90px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:none}
+.case.rev .case-txt{order:2}
+.case-txt .idx{font-family:var(--display);font-style:italic;font-size:12px;color:var(--red);letter-spacing:.12em;margin-bottom:16px}
+.case-txt h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.8vw,34px);line-height:1.5;margin-bottom:8px}
+.case-txt .sub{font-size:11px;letter-spacing:.14em;color:var(--grey);margin-bottom:22px}
+.case-txt p{font-size:13.5px;line-height:2.1;color:var(--ink-2);margin-bottom:16px}
+.case-txt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:24px;font-size:12px;border-top:1px solid var(--line);padding-top:18px}
+.case-txt dt{color:var(--grey);letter-spacing:.08em}
+.case-txt dd{color:var(--ink)}
+.case-media{position:relative;overflow:hidden;background:var(--paper-2);box-shadow:inset 0 0 0 1px rgba(23,24,26,.07)}
+.case-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.case-media:hover img{transform:scale(1.035)}
+.case-media.tall img{aspect-ratio:3/4}
+.case-media.wide img{aspect-ratio:4/3}
+.case-media .cap{position:absolute;left:0;bottom:0;font-size:10px;letter-spacing:.16em;background:rgba(242,239,233,.92);padding:6px 10px;color:var(--grey)}
+.case-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case.stack{grid-template-columns:1fr;gap:clamp(24px,3vw,40px);align-items:start}
+.case.stack .case-txt{max-width:64em}
+.case.stack .case-txt p{max-width:62em}
+.case.stack .case-duo{gap:12px}
+.case.stack .case-duo .case-media img{aspect-ratio:16/10}
+.case.stack.vert .case-duo .case-media img{aspect-ratio:4/5}
+.case-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case-trio .case-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.case-trio .case-media:hover img{transform:scale(1.035)}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.links a{font-size:11.5px;letter-spacing:.04em;border:1px solid var(--line);padding:8px 15px;border-radius:40px;transition:.3s;color:var(--ink-2)}
+.links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:820px){.case{grid-template-columns:1fr;gap:26px}.case.rev .case-txt{order:0}}
+@media(max-width:600px){.case-duo,.case-trio{grid-template-columns:1fr}}
+
+/* ============ 奖项 ============ */
+#awards{background:var(--deep);color:var(--paper)}
+#awards .eyebrow .cn{color:rgba(242,239,233,.75)}
+#awards .eyebrow .en2{color:rgba(242,239,233,.4)}
+#awards .eyebrow .ln{background:rgba(255,255,255,.14)}
+#awards h2.big{color:var(--paper)}
+#awards .lede{color:rgba(242,239,233,.6)}
+.award-list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(36px,6vh,64px)}
+.award{border:1px solid rgba(255,255,255,.14);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:18px}
+.award .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.award .rank{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:600;line-height:1;color:#E8C79B}
+.award .date{font-size:10.5px;letter-spacing:.16em;color:rgba(242,239,233,.45)}
+.award h3{font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.7;color:var(--paper)}
+.award p{font-size:12px;line-height:1.95;color:rgba(242,239,233,.55)}
+.award-img{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:clamp(30px,5vh,50px)}
+.award-img img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:.6s}
+.award-img img:hover{filter:none}
+@media(max-width:820px){.award-list{grid-template-columns:1fr}.award-img{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ 作品墙 ============ */
+#wall{background:var(--paper)}
+#archive{background:var(--paper);border-top:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;padding:7px 15px;border:1px solid var(--line);background:none;color:var(--ink-2);cursor:pointer;transition:.3s;border-radius:40px}
+.filters button:hover{border-color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wall{columns:4;column-gap:12px}
+.wall figure{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.wall img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.wall figure:hover img{transform:scale(1.03)}
+.wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:10px;letter-spacing:.06em;color:#F2EFE9;background:linear-gradient(transparent,rgba(0,0,0,.62));opacity:0;transition:.35s;pointer-events:none}
+.wall figure:hover figcaption{opacity:1}
+.wall figure.hide{display:none}
+.case-trio .case-media{overflow:visible}
+.case-trio .case-media .cap{position:static;display:block;background:none;padding:10px 0 0;font-size:10px;letter-spacing:.16em;color:#8a8a86}
+.case-media .mini{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+.case-media .mini a{font-size:11px;letter-spacing:.03em;color:#7d7c78;border-bottom:1px solid rgba(17,18,20,.18);padding-bottom:1px;transition:.25s;white-space:nowrap}
+.case-media .mini a:hover{color:#B23A2B;border-color:#B23A2B}
+.wsep{margin:34px 0 16px;border-top:1px solid rgba(17,18,20,.14);padding-top:14px;display:flex;align-items:baseline;gap:12px}
+.wsep b{font-weight:500;font-size:14.5px;letter-spacing:.02em}
+.wsep em{font-style:italic;font-size:11.5px;opacity:.5;letter-spacing:.04em}
+.wsep i{margin-left:auto;font-style:normal;font-size:10.5px;letter-spacing:.12em;opacity:.45}
+.wsep.first{margin-top:52px;border-top:2px solid #111214;padding-top:22px}
+.wsep.first b{font-size:17px;letter-spacing:.04em}
+@media(max-width:760px){.wsep{margin:22px 0 10px}.wsep em{display:none}}
+@media(max-width:1100px){.wall{columns:3}}
+@media(max-width:760px){.wall{columns:2;column-gap:8px}.wall figure{margin-bottom:8px}}
+
+/* ============ 放映室 ============ */
+#screen{background:var(--deep);color:var(--paper)}
+#screen .eyebrow .cn{color:rgba(242,239,233,.75)}
+#screen .eyebrow .en2{color:rgba(242,239,233,.4)}
+#screen .eyebrow .ln{background:rgba(255,255,255,.14)}
+#screen h2.big{color:var(--paper)}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(36px,6vh,60px)}
+.film{position:relative;background:var(--deep-2);cursor:pointer;overflow:hidden}
+.film .ph{aspect-ratio:16/9;position:relative;overflow:hidden}
+
+.film .ph img{width:100%;height:100%;object-fit:cover;opacity:.86;transition:.6s}
+.film:hover .ph img{opacity:.95;transform:scale(1.03)}
+.film .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.film .play i{width:46px;height:46px;border:1px solid rgba(242,239,233,.7);border-radius:50%;position:relative;transition:.4s}
+.film:hover .play i{background:var(--red);border-color:var(--red);transform:scale(1.08)}
+.film .play i::before{content:"";position:absolute;left:17px;top:14px;border-left:11px solid #F2EFE9;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .4s}
+.film.playing video{opacity:1;pointer-events:auto}
+.film.playing .ph img,.film.playing .play{opacity:0}
+.film .meta{padding:14px 2px 0}
+.film .meta h4{font-family:var(--serif);font-size:14px;font-weight:400;color:var(--paper);margin-bottom:4px}
+.film .meta span{font-size:10px;letter-spacing:.14em;color:rgba(242,239,233,.4)}
+@media(max-width:900px){.films{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.films{grid-template-columns:1fr}}
+
+/* ============ 工具栈 ============ */
+#stack{background:var(--paper-2)}
+.stack-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,90px);align-items:start}
+.stack-row{display:grid;grid-template-columns:86px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.stack-row:last-child{border-bottom:1px solid var(--line)}
+.stack-row .lab{font-size:11px;letter-spacing:.14em;color:var(--grey);padding-top:3px}
+.stack-row .items{font-size:13px;line-height:2.1;color:var(--ink-2)}
+.stack-row .items b{font-weight:500;color:var(--ink)}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.flow .step{display:flex;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.flow .step .i{font-family:var(--display);font-style:italic;font-size:12px;color:var(--red);min-width:26px}
+.flow .step .txt{font-size:12.5px;color:var(--ink-2);line-height:1.9}
+@media(max-width:820px){.stack-wrap{grid-template-columns:1fr;gap:40px}}
+
+/* ============ 关于 + 联系 ============ */
+#contact{background:var(--paper);padding-bottom:0}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.cv-block{margin-bottom:34px}
+.cv-block h4{font-size:10.5px;letter-spacing:.22em;color:var(--red);margin-bottom:14px}
+.cv-block .item{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.9}
+.cv-block .item .y{color:var(--grey);font-size:11.5px;letter-spacing:.04em}
+.cv-block .item .c{color:var(--ink-2)}
+.cv-block .item .c b{font-weight:500;color:var(--ink);display:block;margin-bottom:2px}
+.contact-bar{margin-top:clamp(50px,8vh,90px);border-top:1px solid var(--line);padding:clamp(40px,6vh,70px) 0}
+.contact-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(36px,6vw,80px);align-items:start}
+.contact-tel{font-family:var(--display);font-size:clamp(28px,4.4vw,54px);line-height:1.2;letter-spacing:-.01em}
+.contact-tel a{display:block;transition:color .3s}
+.contact-tel a:hover{color:var(--red)}
+.contact-info{margin-top:26px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--ink-2)}
+.contact-info a{border-bottom:1px solid var(--line);padding-bottom:2px;width:fit-content;transition:.3s}
+.contact-info a:hover{border-color:var(--red);color:var(--red)}
+.qr{display:flex;gap:18px;align-items:center}
+.qr img{width:132px;height:132px;border:1px solid var(--line);padding:6px;background:#fff}
+.qr .t{font-size:11.5px;line-height:1.9;color:var(--grey);letter-spacing:.04em}
+.qr .t b{display:block;font-family:var(--serif);font-size:13px;color:var(--ink);letter-spacing:.1em;margin-bottom:4px;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:clamp(40px,7vh,80px);padding:26px 0 32px;display:flex;justify-content:space-between;gap:18px;font-size:10.5px;letter-spacing:.14em;color:var(--grey);flex-wrap:wrap}
+@media(max-width:820px){.cv{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.cv-block .item{grid-template-columns:88px 1fr}}
+
+/* ============ 灯箱 ============ */
+#lb{position:fixed;inset:0;background:rgba(14,15,16,.96);z-index:200;display:none;align-items:center;justify-content:center;padding:5vh 4vw}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:90vh;object-fit:contain}
+#lb .x{position:absolute;top:20px;right:26px;color:#F2EFE9;font-size:26px;cursor:pointer;line-height:1;opacity:.7}
+#lb .x:hover{opacity:1}
+#lb .n{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(242,239,233,.55);font-size:11px;letter-spacing:.18em}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============ 精选 ============ */
+#selected{background:#111214;color:#F2EFE9;padding:clamp(54px,7vh,96px) clamp(16px,4vw,60px)}
+#selected .eyebrow{color:rgba(242,239,233,.42);border-color:rgba(242,239,233,.16)}
+#selected .eyebrow .ln{background:rgba(242,239,233,.16)}
+#selected h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.25;letter-spacing:.01em;margin:18px 0 0}
+#selected h2 em{font-family:var(--serif-en);font-style:italic;color:#C0574A}
+.sel-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(140px,16.5vw);gap:9px;margin-top:clamp(24px,3.6vh,40px)}
+.sel-grid a{position:relative;display:block;overflow:hidden;background:#1a1b1d}
+.sel-grid img{width:100%;height:100%;object-fit:cover;opacity:.94;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.sel-grid a:hover img{transform:scale(1.045);opacity:1}
+.sel-grid .big{grid-column:span 2;grid-row:span 2}
+.sel-grid .cap{position:absolute;left:11px;bottom:9px;font-family:var(--mono,var(--sans));font-size:10.5px;letter-spacing:.12em;color:#F2EFE9;background:rgba(17,18,20,.62);padding:4px 8px;backdrop-filter:blur(4px)}
+.sel-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;font-size:12.5px;color:rgba(242,239,233,.5)}
+.sel-foot a{color:rgba(242,239,233,.8);border-bottom:1px solid rgba(242,239,233,.28);padding-bottom:2px}
+@media(max-width:820px){.sel-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(120px,33vw)}.sel-grid .big{grid-column:span 2;grid-row:span 1}}
+
+@media(max-width:820px){.hero{min-height:100vh}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header id="hd">
+  <div class="brand">叶有泽<em>Ye Youze</em></div>
+  <nav class="top">
+    <a href="#about" class="zh">一页读懂</a><a href="#about" class="en">Profile</a>
+    <a href="#cap" class="zh">能力</a><a href="#cap" class="en">Skills</a>
+    <a href="#work" class="zh">案例</a><a href="#work" class="en">Work</a>
+    <a href="#wall" class="zh">作品墙</a><a href="#wall" class="en">Gallery</a>
+    <a href="#screen" class="zh">放映室</a><a href="#screen" class="en">Films</a>
+    <a href="#contact" class="zh">联系</a><a href="#contact" class="en">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn"><span id="langTxt">EN</span></button>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-l">
+    <div class="hero-tag">PORTFOLIO · CHENGDU · 2026</div>
+    <div class="hero-name">叶有泽</div>
+    <div class="hero-sub">
+      <span class="k">Turning cold machines<br>into stories you finish.</span>
+      <div class="rule"></div>
+      <p class="zh">把一台冷机器，<br>讲成一个有人看完的故事。</p>
+      <p class="en">AIGC visual designer &amp; brand content director.<br>Chengdu, China.</p>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="assets/img/hero.webp" alt="叶有泽形象照">
+  </div>
+  <div class="seal"><span>叶</span></div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</div>
+<!-- ===== 精选 ===== -->
+<section id="selected">
+  <div class="eyebrow reveal">
+    <span class="num">00</span>
+    <span class="cn zh">精选</span><span class="cn en">Selected</span>
+    <span class="en2">WHAT I MAKE</span>
+    <span class="ln"></span>
+  </div>
+  <h2 class="reveal zh">先看东西，<em>再听我说</em>。</h2>
+  <h2 class="reveal en">Look first. <em>Then let me talk.</em></h2>
+  <div class="sel-grid reveal">
+    <a class="big" href="#work"><img src="assets/img/w001.webp" alt="锦江月·诗会 人物海报"><div class="cap zh">国潮 IP · 人物海报</div><div class="cap en">GUOCHAO IP · KEY VISUAL</div></a>
+    <a href="#work"><img src="assets/img/gh3b-puppets.jpg" alt="会唱歌的纸偶团"><div class="cap zh">3D 互动 · 纸偶团</div><div class="cap en">3D · PAPER PUPPETS</div></a>
+    <a href="#screen"><img src="assets/video/v3-cyberpunk.jpg" alt="赛博朋克动漫广告"><div class="cap zh">赛博朋克 · 动漫广告</div><div class="cap en">CYBERPUNK TVC</div></a>
+    <a href="#screen"><img src="assets/video/v7-macrocosmos.jpg" alt="镀铬宇宙"><div class="cap zh">代码生成 · 镀铬宇宙</div><div class="cap en">CODE-GEN · MACROCOSMOS</div></a>
+    <a href="#work"><img src="assets/img/w009.webp" alt="锦江月·诗会 群像"><div class="cap zh">IP 全案 · 落地物料</div><div class="cap en">IP SYSTEM · ROLL-UP</div></a>
+  </div>
+  <div class="sel-foot reveal">
+    <span class="zh">下面是四块能力、六个案例、八十件作品</span>
+    <span class="en">Below: four capabilities, six cases, eighty pieces</span>
+    <a href="#wall"><span class="zh">直接翻作品墙 →</span><span class="en">Jump to the wall →</span></a>
+  </div>
+</section>
+<!-- ===== 01 一页读懂 ===== -->
+<section id="about">
+  <div class="eyebrow reveal">
+    <span class="num">01</span>
+    <span class="cn zh">一页读懂</span><span class="cn en">Profile</span>
+    <span class="en2">AT A GLANCE</span>
+    <span class="ln"></span>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <h2 class="big zh">一个把<em>冷机器</em><br>讲成故事的人。</h2>
+      <h2 class="big en">Someone who turns<br><em>cold machines</em> into stories.</h2>
+      <p class="lede zh">我是叶有泽，成都人。做 AI 影像和品牌内容：一台设备、一个 IP、一座城市，我都能给它找到一种说法。</p>
+      <p class="lede zh">从提示词、角色一致性、分镜到成片，一个人跑完一条 TVC 的全流程；也写代码，用 three.js 把想法做成浏览器里能直接玩的东西。</p>
+      <p class="lede zh">之前在企业里做品牌与外贸视觉——画册、店铺、详情页、展会物料都是自己上手。所以我知道一张图最后要落到什么地方去，而不只是好看。</p>
+
+      <p class="lede en">I'm Ye Youze, based in Chengdu. I make AI visuals and brand content: a machine, an IP, a city — I find the way to say it.</p>
+      <p class="lede en">Prompt engineering, character consistency, storyboards, final cut — one person running an entire TVC pipeline. I also write code, turning ideas into things you can play in a browser.</p>
+      <p class="lede en">Before this I did brand and export visuals inside companies — brochures, storefronts, product pages, trade-show material, all hands-on. So I know where an image actually has to land, not just how it should look.</p>
+
+      <div class="about-note zh">现在在找一件事：把 AI 影像、品牌叙事和导演能力放在一起用的岗位——无论是 AIGC 内容制作、品牌视觉，还是拍剪一体的新媒体运营。</div>
+      <div class="about-note en">Looking for a role where AI visuals, brand narrative and directing sit in the same chair — AIGC content production, brand visuals, or a shoot-and-edit new-media role.</div>
+    </div>
+
+    <div class="reveal">
+      <div class="stats">
+        <div class="stat"><span class="v">186<small>件</small></span><span class="t zh">AI 影像与品牌视觉作品</span><span class="t en">AI &amp; brand visual pieces</span></div>
+        <div class="stat"><span class="v">03<small>个</small></span><span class="t zh">可在线玩的 3D 互动作品</span><span class="t en">playable 3D web pieces</span></div>
+        <div class="stat"><span class="v">09<small>条</small></span><span class="t zh">TVC / MV / 代码生成成片</span><span class="t en">finished films</span></div>
+        <div class="stat"><span class="v">02<small>项</small></span><span class="t zh">AI 黑客松奖项（季军 / 三等奖）</span><span class="t en">AI hackathon awards</span></div>
+        <div class="stat"><span class="v">04<small>个</small></span><span class="t zh">内容平台账号在运营</span><span class="t en">platform accounts run</span></div>
+        <div class="stat"><span class="v">01<small>人</small></span><span class="t zh">从脚本到成片一个人跑完</span><span class="t en">person running the whole pipeline</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 能力 ===== -->
+<section id="cap">
+  <div class="eyebrow reveal">
+    <span class="num">02</span>
+    <span class="cn zh">我能做什么</span><span class="cn en">What I do</span>
+    <span class="en2">CAPABILITIES</span>
+    <span class="ln"></span>
+  </div>
+  <div class="cap-grid">
+    <div class="cap reveal">
+      <div class="n">i.</div>
+      <h3 class="zh">AI 影像生成</h3><h3 class="en">AI image &amp; video</h3>
+      <p class="zh">从一句话到一条能投的片子：提示词工程、风格锚定、角色一致性、图生视频、竖屏投放版。同一条产品，我能给你德系工业、暗黑说唱、赛博动漫三种完全不同的视觉语言。</p>
+      <p class="en">From a single line of brief to a film you can actually run: prompt engineering, style anchoring, character consistency, image-to-video, vertical cutdowns. One product, three utterly different visual languages.</p>
+      <div class="tags"><span>Gemini</span><span>Grok</span><span>Seedream</span><span>Midjourney</span><span>Flow</span></div>
+    </div>
+    <div class="cap reveal">
+      <div class="n">ii.</div>
+      <h3 class="zh">品牌视觉全案</h3><h3 class="en">Brand visual systems</h3>
+      <p class="zh">VI、海报、易拉宝、画册、详情页、店铺视觉、IP 角色设定与表情包。不是单张好看，是一整套能一起用的东西：同一个 IP 能从角色卡长到表情包，再长到展会落地物料。</p>
+      <p class="en">Identity, posters, roll-ups, brochures, product pages, store visuals, character design and sticker packs. Not one pretty image — a system that holds together from character sheet to chat sticker to trade-show banner.</p>
+      <div class="tags"><span>锦江月</span><span>制造企业</span><span>M·YOU</span><span>阿里国际站</span></div>
+    </div>
+    <div class="cap reveal">
+      <div class="n">iii.</div>
+      <h3 class="zh">3D 互动与前端</h3><h3 class="en">3D interaction &amp; code</h3>
+      <p class="zh">用 three.js 从零建场景，用 WebAudio 实时合成人声与打击乐，做到不加载一个音频文件也能唱合唱、bbox。写完自己部署，扫码就能玩。</p>
+      <p class="en">Scenes built from scratch in three.js, voices and drums synthesised live in WebAudio — a full choir and beatbox with zero audio files. I ship it myself; you scan and play.</p>
+      <div class="tags"><span>three.js</span><span>WebAudio</span><span>GLSL</span><span>GitHub Pages</span></div>
+    </div>
+    <div class="cap reveal">
+      <div class="n">iv.</div>
+      <h3 class="zh">内容策划与出镜</h3><h3 class="en">Content &amp; on-camera</h3>
+      <p class="zh">TVC 脚本、导演分镜、脱口秀式口播、四平台账号运营。写过十一页导演脚本，也站上过开放麦——镜头前不怵，台底下能写。</p>
+      <p class="en">TVC scripts, directing storyboards, stand-up style talking heads, four-platform account operations. An 11-page directing script, and a few open-mic nights — comfortable on camera, sharper at the desk.</p>
+      <div class="tags"><span>脚本</span><span>分镜</span><span>口播</span><span>账号运营</span></div>
+    </div>
+  </div>
+</section>
+<!-- ===== 03 案例 ===== -->
+<section id="work">
+  <div class="eyebrow reveal">
+    <span class="num">03</span>
+    <span class="cn zh">六个案例</span><span class="cn en">Selected work</span>
+    <span class="en2">SIX CASES</span>
+    <span class="ln"></span>
+  </div>
+  <h2 class="big reveal zh">每一件都不是"图好看"，<br>是<em>要解决一个问题</em>。</h2>
+  <h2 class="big reveal en">None of these exist to look pretty.<br>Each one <em>solves something</em>.</h2>
+
+  <!-- 案例 01 -->
+  <div class="case reveal">
+    <div class="case-txt">
+      <div class="idx">01 / 2026</div>
+      <h3 class="zh">锦江月·诗会</h3><h3 class="en">Moon over Jinjiang</h3>
+      <div class="sub zh">国潮 IP 全案 · 48 件 · 5 个角色 · 3 层视觉</div>
+      <div class="sub en">Guochao IP system · 48 pieces · 5 characters · 3 layers</div>
+      <p class="zh">一次把想法做成系统的完整演练：李白、杜甫、武则天、薛涛、曹植五个诗人，从角色设定开始，一路长成可以收藏的角色卡、可以挂在展位的群像易拉宝，再到聊天里能用的表情包和贴纸。</p>
+      <p class="zh">同一个角色我给了两套语言——彩陶质感的 Q 版，和工笔古风立绘。前者负责亲近，后者负责体面。</p>
+      <p class="en">A full system built from one idea: five Tang poets, from character sheets all the way to collectible cards, trade-show banners, chat stickers. Each character lives in two languages — a clay-figurine chibi for warmth, a fine-brush portrait for dignity.</p>
+      <dl>
+        <dt class="zh">交付</dt><dt class="en">Delivered</dt>
+        <dd class="zh">人物海报 4 · 角色卡 17 · 群像易拉宝 8 · 表情包与贴纸 12 · 角色设定 7</dd>
+        <dd class="en">4 posters · 17 cards · 8 banners · 12 sticker sets · 7 character sheets</dd>
+        <dt class="zh">结果</dt><dt class="en">Result</dt>
+        <dd class="zh">团队项目「春熙奇遇」获 2026 锦创杯青年黑客松三等奖</dd>
+        <dd class="en">Team project "Chunxi Encounter" won 3rd Prize at the 2026 Jinchuang Cup youth hackathon</dd>
+      </dl>
+    </div>
+    <div class="case-media tall">
+      <img src="assets/img/w003.webp" alt="锦江月·诗会 人物海报" loading="lazy">
+      <div class="cap">JINJIANG MOON · KEY VISUAL</div>
+    </div>
+  </div>
+
+  <!-- 案例 02 -->
+  <div class="case rev reveal">
+    <div class="case-txt">
+      <div class="idx">02 / 2026</div>
+      <h3 class="zh">4K 德系工业 TVC</h3><h3 class="en">4K German-grade industrial TVC</h3>
+      <div class="sub zh">汽车零部件品牌 · 全程无人物出镜</div>
+      <div class="sub en">Auto parts brand · no faces on screen</div>
+      <p class="zh">给一套轮毂轴承单元拍片，最大的难点是：这东西没有表情。于是我把镜头全部交给质感——冷调金属、切削的刀纹、油脂的反光、装配时的咬合声。</p>
+      <p class="zh">全片不出现人，也不出现一句"我们很专业"。看完只觉得这东西很贵，那就对了。</p>
+      <p class="en">Shooting our own wheel hub units, the problem is that bearings have no face. So I gave the whole film to texture: cold metal, tool marks, the sheen of grease, the click of a seated assembly. No people, and not one line claiming expertise. It should just feel expensive.</p>
+      <dl>
+        <dt class="zh">角色</dt><dt class="en">Role</dt>
+        <dd class="zh">脚本 / 分镜 / AI 生成 / 剪辑 / 配乐</dd>
+        <dd class="en">Script, storyboard, generation, edit, sound</dd>
+      </dl>
+    </div>
+    <div class="case-media wide">
+      <img src="assets/video/v1-jiao-tvc.jpg" alt="4K 德系工业 TVC" loading="lazy">
+      <div class="cap">4K · INDUSTRIAL TVC</div>
+    </div>
+  </div>
+
+  <!-- 案例 03 -->
+  <div class="case stack reveal">
+    <div class="case-txt">
+      <div class="idx">03 / 2026</div>
+      <h3 class="zh">同一种产品，两种极端风格</h3><h3 class="en">One product, two extremes</h3>
+      <div class="sub zh">暗黑工业说唱 × 赛博朋克动漫</div>
+      <div class="sub en">Dark industrial rap × cyberpunk anime</div>
+      <p class="zh">左边是车间里的手：红黑白三色 grunge 拼贴，纸屑、噪点、手撕边缘，配说唱；右边是街上的车：高饱和赛博都市，霓虹、雨、机甲感运镜。</p>
+      <p class="zh">做这组东西，是想证明一件事：AI 给我的不是一个风格，是<em>选择风格的能力</em>。品牌要什么调性，我就能调到那一档。</p>
+      <p class="en">Left: red-black-white grunge collage — torn paper, grain, rap. Right: saturated cyber city — neon, rain, mech-camera moves. The point: AI doesn't hand me a style, it hands me the ability to choose one.</p>
+    </div>
+    <div class="case-duo">
+      <div class="case-media wide">
+        <img src="assets/video/v2-dark-industrial.jpg" alt="暗黑工业说唱 TVC" loading="lazy">
+        <div class="cap">DARK INDUSTRIAL</div>
+      </div>
+      <div class="case-media wide">
+        <img src="assets/video/v3-cyberpunk.jpg" alt="赛博朋克动漫广告" loading="lazy">
+        <div class="cap">CYBERPUNK ANIME</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例 04 -->
+  <div class="case rev reveal">
+    <div class="case-txt">
+      <div class="idx">04 / 2026</div>
+      <h3 class="zh">外贸视觉体系</h3><h3 class="en">Export visual system</h3>
+      <div class="sub zh">阿里国际站店铺 · 英文画册 · 场景详情页</div>
+      <div class="sub en">Alibaba store · English brochure · product pages</div>
+      <p class="zh">一套要卖给海外采购的视觉，从画册到店铺全得自己搭。面对的是不懂中文、也没耐心看长文的买家：八页英文画册先讲清是谁、做什么，再用场景图告诉他这些件装在什么车上。</p>
+      <p class="zh">这件事教会我一件很朴素的事：<em>视觉的第一功能是让人读懂，不是让人夸。</em></p>
+      <p class="en">I registered the export entity myself, so the visuals were mine too. The audience is a buyer who doesn't read Chinese and won't read a long page: eight English brochure pages establish who we are, then scene images show which vehicles the parts go into. Visuals first exist to be understood, not admired.</p>
+      <dl>
+        <dt class="zh">交付</dt><dt class="en">Delivered</dt>
+        <dd class="zh">英文画册 8 页 · 店铺主图 6 组 · 场景详情页 8 屏</dd>
+        <dd class="en">8 brochure pages · 6 store banners · 8 product-page screens</dd>
+      </dl>
+    </div>
+    <div class="case-media wide">
+      <img src="assets/img/w071.webp" alt="英文版产品目录 · 全系型号页" loading="lazy">
+      <div class="cap">EN BROCHURE · 02 / PRODUCT RANGE</div>
+    </div>
+  </div>
+
+  <!-- 案例 05 -->
+  <div class="case stack reveal">
+    <div class="case-txt">
+      <div class="idx">05 / 2026</div>
+      <h3 class="zh">三个能扫码就玩的 3D 作品</h3><h3 class="en">Three playable 3D pieces</h3>
+      <div class="sub zh">three.js · WebAudio · 零素材</div>
+      <div class="sub en">three.js · WebAudio · zero assets</div>
+      <p class="zh">《会唱歌的丑萌纸偶团》是我最想拿给人看的一件：四个纸偶，拉长就唱高音，压扁就唱低音，八个剧场各有自己的谢幕。人声与 bbox 全部由代码实时合成，不含一个音频文件。团队三人，我是「叶子」。</p>
+      <p class="zh">另外两件：《星辰小法师 3D》拿下「挑战吧！BUILDER」黑客松季军，《糖果圣诞树》是一棵可以点亮的程序化圣诞树。</p>
+      <p class="en">"The Singing Paper Puppets" is the piece I most want to hand you: pull a puppet to raise its pitch, squash it to drop — eight theatres, each with its own curtain call. Voices and beatbox are synthesised live, not a single audio file. A team of three; I'm "Leaf".</p>
+      <dl>
+        <dt class="zh">技术</dt><dt class="en">Stack</dt>
+        <dd class="zh">three.js 自建场景 / 弹簧模拟 / 声门脉冲 + 共振峰合成 / 16 步鼓机</dd>
+        <dd class="en">three.js scenes · spring physics · glottal-pulse + formant synthesis · 16-step sequencer</dd>
+      </dl>
+      <div class="links"><a href="https://github.com/lecasnocu-glitch" target="_blank" rel="noopener"><span class="zh">全部源码在 GitHub</span><span class="en">All source on GitHub</span></a></div>
+    </div>
+    <div class="case-trio">
+      <div class="case-media">
+        <a href="https://lecasnocu-glitch.github.io/star-mage-3d/" target="_blank" rel="noopener"><img src="assets/img/gh2-starmage.jpg" alt="星辰小法师 3D" loading="lazy"></a>
+        <div class="cap">STAR MAGE 3D</div>
+        <div class="mini">
+          <a href="https://github.com/lecasnocu-glitch/star-mage-3d" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://lecasnocu-glitch.github.io/star-mage-3d/" target="_blank" rel="noopener">在线试玩</a>
+          <a href="https://lecasnocu-glitch.github.io/star-mage-3d/ppt.html" target="_blank" rel="noopener">路演 PPT</a>
+          <a href="https://lecasnocu-glitch.github.io/star-mage-3d/ppt_assets/promo.mp4" target="_blank" rel="noopener">30 秒宣传片</a>
+        </div>
+      </div>
+      <div class="case-media">
+        <a href="https://lecasnocu-glitch.github.io/singing-paper-puppets/" target="_blank" rel="noopener"><img src="assets/img/gh3b-puppets.jpg" alt="会唱歌的丑萌纸偶团" loading="lazy"></a>
+        <div class="cap">PAPER PUPPETS</div>
+        <div class="mini">
+          <a href="https://github.com/lecasnocu-glitch/singing-paper-puppets" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://lecasnocu-glitch.github.io/singing-paper-puppets/" target="_blank" rel="noopener">在线试玩</a>
+        </div>
+      </div>
+      <div class="case-media">
+        <a href="https://lecasnocu-glitch.github.io/candy-christmas-christy/" target="_blank" rel="noopener"><img src="assets/img/gh1-candy.jpg" alt="糖果圣诞树" loading="lazy"></a>
+        <div class="cap">CANDY CHRISTMAS TREE</div>
+        <div class="mini">
+          <a href="https://github.com/lecasnocu-glitch/candy-christmas-christy" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://lecasnocu-glitch.github.io/candy-christmas-christy/" target="_blank" rel="noopener">在线试玩</a>
+          <a href="https://lecasnocu-glitch.github.io/candy-christmas-christy/ppt.html" target="_blank" rel="noopener">路演 PPT</a>
+          <a href="https://lecasnocu-glitch.github.io/candy-christmas-christy/promo.mp4" target="_blank" rel="noopener">31 秒宣传片</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案例 06 -->
+  <div class="case stack vert reveal">
+    <div class="case-txt">
+      <div class="idx">06 / 2026</div>
+      <h3 class="zh">十一页导演脚本</h3><h3 class="en">An eleven-page directing script</h3>
+      <div class="sub zh">一句话主题 → 分镜 → 情绪曲线 → 字幕节奏</div>
+      <div class="sub en">One line → storyboard → curve → subtitle rhythm</div>
+      <p class="zh">竖屏不是横屏裁一刀。十五秒里，前三秒必须给结论，绿色和自然光负责"安心"，节奏卡在投放平台的滑走曲线之前。</p>
+      <p class="zh">另一边是「问心·指南针」的十一页导演脚本：从一句话主题拆到分镜、情绪曲线、镜头语言和字幕节奏。这是我第一次完整写导演脚本，写完才知道分镜不是画得好看，是要能拍。</p>
+      <p class="en">A vertical film isn't a cropped horizontal one. In fifteen seconds the first three must deliver the verdict; green and daylight carry "safe"; the cut lands before the scroll does. Separately, an 11-page directing script for "Compass" — theme, storyboard, emotional curve, lens language, subtitle rhythm. Writing it taught me a storyboard isn't meant to look good, it's meant to be shootable.</p>
+      <p class="zh">片子之外也自己运营账号：视频号、小红书加两个抖音号，从选题、拍摄、口播到发布节奏，一个人跑。这几个号加起来，就是我上台讲开放麦的那一面。</p>
+      <p class="en">Beyond the films I run the accounts too — WeChat Channels, Xiaohongshu, two Douyin handles — topic, shoot, talking head, publishing cadence, all solo. Together they are the same instinct that puts me on a stand-up stage.</p>
+    </div>
+    <div class="case-media wide">
+      <img src="assets/video/v6-compass-tvc.jpg" alt="问心·指南针 TVC" loading="lazy">
+      <div class="cap">COMPASS · DIRECTOR'S CUT</div>
+    </div>
+  </div>
+</section>
+<!-- ===== 奖项 ===== -->
+<section id="awards">
+  <div class="eyebrow reveal">
+    <span class="num">04</span>
+    <span class="cn zh">上过台</span><span class="cn en">On stage</span>
+    <span class="en2">AWARDS</span>
+    <span class="ln"></span>
+  </div>
+  <h2 class="big reveal zh">两个月，两个黑客松，<br>都是<em>现场做出来</em>的。</h2>
+  <h2 class="big reveal en">Two months, two hackathons —<br><em>both built on site</em>.</h2>
+  <p class="lede reveal zh">不是提交一个 PPT 的比赛。是几天之内把东西做出来、拿到评委面前跑一遍的那种。</p>
+  <p class="lede reveal en">Not a deck-submission contest. You build the thing in a few days and run it live in front of judges.</p>
+
+  <div class="award-list">
+    <div class="award reveal">
+      <div class="top">
+        <span class="rank">季军</span>
+        <span class="date">2026.11.28</span>
+      </div>
+      <h3 class="zh">「挑战吧！BUILDER」第 4 期<br>AI × 硬件黑客松</h3>
+      <h3 class="en">"Challenge BUILDER" Vol.4<br>AI × Hardware Hackathon</h3>
+      <p class="zh">作品 star-mage-3d，第 17 组「星辰小队」。主办：星阙 OPC。奖金 200 元。</p>
+      <p class="en">Entry: star-mage-3d. Team "Star Squad", group 17. Hosted by Xingque OPC.</p>
+    </div>
+    <div class="award reveal">
+      <div class="top">
+        <span class="rank">三等奖</span>
+        <span class="date">2026.11.01</span>
+      </div>
+      <h3 class="zh">2026「锦创杯」<br>青年黑客松</h3>
+      <h3 class="en">2026 "Jinchuang Cup"<br>Youth Hackathon</h3>
+      <p class="zh">团队「春熙奇遇」，项目「春熙奇遇·古人伴游」。共青团成都市锦江区委员会、四川成都锦江经济开发区总工会盖章。</p>
+      <p class="en">Team "Chunxi Encounter", project "Ancient Companions". Certified by the Jinjiang District Communist Youth League and the Jinjiang Economic Zone trade union.</p>
+    </div>
+  </div>
+
+  <div class="award-img reveal">
+    <img src="assets/img/w095.webp" alt="BUILDER 季军奖状与 200 元奖金牌" loading="lazy">
+    <img src="assets/img/w098.webp" alt="锦创杯三等奖荣誉证书" loading="lazy">
+    <img src="assets/img/w096.webp" alt="Grove 硬件开发套件与实机联调" loading="lazy">
+    <img src="assets/img/w097.webp" alt="3D 作品现场演示" loading="lazy">
+  </div>
+</section>
+<!-- ===== 放映室 ===== -->
+<section id="screen">
+  <div class="eyebrow reveal">
+    <span class="num">05</span>
+    <span class="cn zh">放映室</span><span class="cn en">Screening room</span>
+    <span class="en2">NINE FILMS</span>
+    <span class="ln"></span>
+    </div></div>
+  <h2 class="big reveal zh">会动的，<em>才看得出功夫</em>。</h2>
+  <h2 class="big reveal en">The moving ones <em>show the real work</em>.</h2>
+  <p class="lede reveal zh">九条成片。前四条是这半年新的做法：不靠素材堆，用代码和模型直接生成画面——构成主义、镀铬宇宙、淬火、法兰面，同一套世界观切四个面。</p>
+  <p class="lede reveal en">Nine films. The first four are the newer method: no stock, no shoot — code and models generating the image directly. One world, cut into four faces.</p>
+
+  <div class="films">
+    <div class="film reveal" data-v="assets/video/v10-constructivist.mp4">
+      <div class="ph"><img src="assets/video/v10-constructivist.jpg" alt="构成主义"><video preload="none" playsinline controls src="assets/video/v10-constructivist.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">构成主义</h4><h4 class="en">Constructivist</h4><span>CODE-GEN · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v7-macrocosmos.mp4">
+      <div class="ph"><img src="assets/video/v7-macrocosmos.jpg" alt="镀铬宇宙"><video preload="none" playsinline controls src="assets/video/v7-macrocosmos.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">镀铬宇宙</h4><h4 class="en">Chrome macrocosmos</h4><span>CODE-GEN · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v8-quench.mp4">
+      <div class="ph"><img src="assets/video/v8-quench.jpg" alt="淬火"><video preload="none" playsinline controls src="assets/video/v8-quench.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">淬火</h4><h4 class="en">Quench</h4><span>CODE-GEN · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v9-flange.mp4">
+      <div class="ph"><img src="assets/video/v9-flange.jpg" alt="法兰面"><video preload="none" playsinline controls src="assets/video/v9-flange.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">法兰面</h4><h4 class="en">Flange face</h4><span>CODE-GEN · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v1-jiao-tvc.mp4">
+      <div class="ph"><img src="assets/video/v1-jiao-tvc.jpg" alt="4K 德系工业 TVC"><video preload="none" playsinline controls src="assets/video/v1-jiao-tvc.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">4K 德系工业 TVC</h4><h4 class="en">4K industrial TVC</h4><span>INDUSTRIAL · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v2-dark-industrial.mp4">
+      <div class="ph"><img src="assets/video/v2-dark-industrial.jpg" alt="暗黑工业"><video preload="none" playsinline controls src="assets/video/v2-dark-industrial.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">暗黑工业说唱 TVC</h4><h4 class="en">Dark industrial rap TVC</h4><span>GRUNGE · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v3-cyberpunk.mp4">
+      <div class="ph"><img src="assets/video/v3-cyberpunk.jpg" alt="赛博朋克"><video preload="none" playsinline controls src="assets/video/v3-cyberpunk.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">赛博朋克动漫广告</h4><h4 class="en">Cyberpunk anime spot</h4><span>NEON · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v5-ink-mv.mp4">
+      <div class="ph"><img src="assets/video/v5-ink-mv.jpg" alt="水墨 MV"><video preload="none" playsinline controls src="assets/video/v5-ink-mv.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">水墨 MV</h4><h4 class="en">Ink-wash music video</h4><span>MV · 16:9</span></div>
+    </div>
+    <div class="film reveal" data-v="assets/video/v6-compass-tvc.mp4">
+      <div class="ph"><img src="assets/video/v6-compass-tvc.jpg" alt="问心指南针"><video preload="none" playsinline controls src="assets/video/v6-compass-tvc.mp4"></video><div class="play"><i></i></div></div>
+      <div class="meta"><h4 class="zh">「问心·指南针」TVC</h4><h4 class="en">"Compass" TVC</h4><span>SCRIPTED · 16:9</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="wall">
+  <div class="eyebrow reveal">
+    <span class="num">06</span>
+    <span class="cn zh">作品墙</span><span class="cn en">Gallery</span>
+    <span class="en2">186 PIECES</span>
+    <span class="ln"></span>
+  </div>
+  <h2 class="big reveal zh">两百来件，<em>按系列挂着</em>。</h2>
+  <h2 class="big reveal en">Two hundred pieces, <em>hung by series</em>.</h2>
+  <p class="lede reveal zh">这里是精选的八十件，八个分类随手切。每个系列的代表作另排在页尾<a href="#archive" style="border-bottom:1px solid #B23A2B;color:#B23A2B">系列存档</a>。点开看大图。</p>
+  <p class="lede reveal en">Eighty picks, eight filters. One pick per series sits in the <a href="#archive" style="border-bottom:1px solid #B23A2B;color:#B23A2B">series archive</a> at the foot of the page. Click to enlarge.</p>
+
+  <div class="filters" id="filters">
+    <button class="on" data-f="all"><span class="zh">全部</span><span class="en">All</span></button>
+    <button data-f="ip"><span class="zh">国潮 IP</span><span class="en">Guochao IP</span></button>
+    <button data-f="game"><span class="zh">游戏与角色</span><span class="en">Game &amp; character</span></button>
+    <button data-f="bot"><span class="zh">机器人 IP</span><span class="en">Robot IP</span></button>
+    <button data-f="concept"><span class="zh">概念与海报</span><span class="en">Concept &amp; poster</span></button>
+    <button data-f="trade"><span class="zh">外贸与店铺</span><span class="en">Export</span></button>
+    <button data-f="brand"><span class="zh">画册</span><span class="en">Brochure</span></button>
+    <button data-f="corp"><span class="zh">企业视觉</span><span class="en">Corporate</span></button>
+    <button data-f="film"><span class="zh">影像帧</span><span class="en">Film stills</span></button>
+    <button data-f="self"><span class="zh">写真</span><span class="en">Portrait</span></button>
+  </div>
+
+  <div id="wallRoot"><div class="wall">
+    <figure data-cat="ip"><img src="assets/img/w001.webp" alt="锦江月·诗会 · 人物海报" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 人物海报</span><span class="en">Jinjiang Moon · poster</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w002.webp" alt="锦江月·诗会 · 人物海报" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 人物海报</span><span class="en">Jinjiang Moon · poster</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w004.webp" alt="锦江月·诗会 · 人物海报" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 人物海报</span><span class="en">Jinjiang Moon · poster</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w005.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w006.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w007.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w008.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w009.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w010.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w011.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w012.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w013.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w014.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w015.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w016.webp" alt="锦江月·诗会 · 群像易拉宝" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 群像易拉宝</span><span class="en">Jinjiang Moon · group banner</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w017.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w018.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w019.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w020.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w021.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w022.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w023.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w024.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w025.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w026.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w027.webp" alt="锦江月·诗会 · 角色卡" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色卡</span><span class="en">Jinjiang Moon · collectible card</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w028.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w029.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w030.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w031.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w032.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w033.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w034.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w035.webp" alt="锦江月·诗会 · 表情包" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 表情包</span><span class="en">Jinjiang Moon · emoji pack</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w036.webp" alt="锦江月·诗会 · 贴纸" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 贴纸</span><span class="en">Jinjiang Moon · sticker</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w037.webp" alt="锦江月·诗会 · 贴纸" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 贴纸</span><span class="en">Jinjiang Moon · sticker</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w038.webp" alt="锦江月·诗会 · 贴纸" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 贴纸</span><span class="en">Jinjiang Moon · sticker</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w039.webp" alt="锦江月·诗会 · 贴纸" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 贴纸</span><span class="en">Jinjiang Moon · sticker</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w040.webp" alt="锦江月·诗会 · 贴纸" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 贴纸</span><span class="en">Jinjiang Moon · sticker</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w041.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w042.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w043.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w044.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w045.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w046.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w047.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="ip"><img src="assets/img/w048.webp" alt="锦江月·诗会 · 角色设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色设定</span><span class="en">Jinjiang Moon · character sheet</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w049.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w050.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w051.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w052.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w053.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w054.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="bot"><img src="assets/img/w055.webp" alt="M·YOU 机器人 · IP 形象" loading="lazy"><figcaption><span class="zh">M·YOU 机器人 · IP 形象</span><span class="en">M·YOU Robot · IP character</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w056.webp" alt="外贸详情页 · 场景详情页" loading="lazy"><figcaption><span class="zh">外贸详情页 · 场景详情页</span><span class="en">Export product page · product page</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w058.webp" alt="外贸详情页 · 场景详情页" loading="lazy"><figcaption><span class="zh">外贸详情页 · 场景详情页</span><span class="en">Export product page · product page</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w059.webp" alt="外贸详情页 · 场景详情页" loading="lazy"><figcaption><span class="zh">外贸详情页 · 场景详情页</span><span class="en">Export product page · product page</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w060.webp" alt="外贸详情页 · 场景详情页" loading="lazy"><figcaption><span class="zh">外贸详情页 · 场景详情页</span><span class="en">Export product page · product page</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w064.webp" alt="阿里国际站 · 店铺视觉" loading="lazy"><figcaption><span class="zh">阿里国际站 · 店铺视觉</span><span class="en">Alibaba store · store visual</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w065.webp" alt="阿里国际站 · 店铺视觉" loading="lazy"><figcaption><span class="zh">阿里国际站 · 店铺视觉</span><span class="en">Alibaba store · store visual</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w066.webp" alt="阿里国际站 · 店铺视觉" loading="lazy"><figcaption><span class="zh">阿里国际站 · 店铺视觉</span><span class="en">Alibaba store · store visual</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w068.webp" alt="阿里国际站 · 店铺视觉" loading="lazy"><figcaption><span class="zh">阿里国际站 · 店铺视觉</span><span class="en">Alibaba store · store visual</span></figcaption></figure>
+    <figure data-cat="trade"><img src="assets/img/w069.webp" alt="阿里国际站 · 店铺视觉" loading="lazy"><figcaption><span class="zh">阿里国际站 · 店铺视觉</span><span class="en">Alibaba store · store visual</span></figcaption></figure>
+    <figure data-cat="brand"><img src="assets/img/w071.webp" alt="英文画册 · 画册版式" loading="lazy"><figcaption><span class="zh">英文画册 · 画册版式</span><span class="en">English brochure · brochure layout</span></figcaption></figure>
+    <figure data-cat="brand"><img src="assets/img/w075.webp" alt="英文画册 · 画册版式" loading="lazy"><figcaption><span class="zh">英文画册 · 画册版式</span><span class="en">English brochure · brochure layout</span></figcaption></figure>
+    <figure data-cat="corp"><img src="assets/img/w079.webp" alt="工业纪实 · 立体仓库" loading="lazy"><figcaption><span class="zh">工业纪实 · 立体仓库</span><span class="en">Industrial reportage · racking</span></figcaption></figure>
+    <figure data-cat="corp"><img src="assets/img/w080.webp" alt="工业纪实 · 出货装车" loading="lazy"><figcaption><span class="zh">工业纪实 · 出货装车</span><span class="en">Industrial reportage · loading</span></figcaption></figure>
+    <figure data-cat="corp"><img src="assets/img/w081.webp" alt="产品特写 · 轴承装配" loading="lazy"><figcaption><span class="zh">产品特写 · 轴承装配</span><span class="en">Product macro · assembly</span></figcaption></figure>
+    <figure data-cat="corp"><img src="assets/img/w082.webp" alt="产品渲染 · 轮毂单元" loading="lazy"><figcaption><span class="zh">产品渲染 · 轮毂单元</span><span class="en">Product render · hub unit</span></figcaption></figure>
+    <figure data-cat="corp"><img src="assets/img/w083.webp" alt="工业纪实 · 产线" loading="lazy"><figcaption><span class="zh">工业纪实 · 产线</span><span class="en">Industrial reportage · line</span></figcaption></figure>
+    <figure data-cat="self"><img src="assets/img/w091.webp" alt="舞台 · 开放麦" loading="lazy"><figcaption><span class="zh">舞台 · 开放麦</span><span class="en">Stage · open mic</span></figcaption></figure>
+    <figure data-cat="self"><img src="assets/img/w093.webp" alt="舞台 · 主视觉" loading="lazy"><figcaption><span class="zh">舞台 · 主视觉</span><span class="en">Stage · key visual</span></figcaption></figure>
+    <figure data-cat="self"><img src="assets/img/w094.webp" alt="形象照 · 影棚" loading="lazy"><figcaption><span class="zh">形象照 · 影棚</span><span class="en">Portrait · studio</span></figcaption></figure>
+  <figure data-cat="film"><img src="assets/img/w099.webp" alt="影像帧 · 金属件特写" loading="lazy"><figcaption><span class="zh">影像帧 · 金属件特写</span><span class="en">Still · machined detail</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w100.webp" alt="影像帧 · 霓虹产品光" loading="lazy"><figcaption><span class="zh">影像帧 · 霓虹产品光</span><span class="en">Still · neon product light</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w101.webp" alt="影像帧 · 硬核人像海报" loading="lazy"><figcaption><span class="zh">影像帧 · 硬核人像海报</span><span class="en">Still · hardcore portrait</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w102.webp" alt="影像帧 · 技术可视化" loading="lazy"><figcaption><span class="zh">影像帧 · 技术可视化</span><span class="en">Still · tech visualization</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w103.webp" alt="影像帧 · 手与静物" loading="lazy"><figcaption><span class="zh">影像帧 · 手与静物</span><span class="en">Still · hand & still life</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w104.webp" alt="影像帧 · 城市夜景" loading="lazy"><figcaption><span class="zh">影像帧 · 城市夜景</span><span class="en">Still · city night</span></figcaption></figure>
+    <figure data-cat="film"><img src="assets/img/w105.webp" alt="影像帧 · 手持特写" loading="lazy"><figcaption><span class="zh">影像帧 · 手持特写</span><span class="en">Still · product in hand</span></figcaption></figure>
+    </div>
+</section>
+
+
+<!-- ===== 工具与工作流 ===== -->
+<section id="stack">
+  <div class="eyebrow reveal">
+    <span class="num">07</span>
+    <span class="cn zh">工作台</span><span class="cn en">Workbench</span>
+    <span class="en2">TOOLS &amp; FLOW</span>
+    <span class="ln"></span>
+  </div>
+  <div class="stack-wrap">
+    <div class="reveal">
+      <h2 class="big zh">工具是<em>手</em>，<br>判断才是本事。</h2>
+      <h2 class="big en">Tools are <em>hands</em>.<br>Judgement is the craft.</h2>
+      <p class="lede zh">我几乎用过市面上能叫出名字的生成工具：谷歌一整套、xAI 一整套、Anthropic 和 OpenAI 的编码工具，还有一堆画布。真正决定成片好坏的，不是模型，是知道该让它做什么、以及在哪一步喊停。</p>
+      <p class="lede en">I've put most of the named generators through real work: the whole Google stack, the xAI stack, Anthropic and OpenAI coding tools, and a shelf of canvas apps. What decides the film isn't the model — it's knowing what to ask for, and when to stop.</p>
+      <div class="about-note zh">所有片子都是我一个人跑完的：需求、脚本、生成、剪辑、多版本投放。中间没有转包，也没有"这个要等外包"。</div>
+      <div class="about-note en">Every film here was run end to end by one person: brief, script, generation, edit, versioning. No handoffs, no waiting on an agency.</div>
+    </div>
+    <div class="reveal">
+      <div class="stack-row"><div class="lab zh">图像生成</div><div class="lab en">Image</div><div class="items"><b>Gemini · AI Studio · Grok · Seedream · Midjourney · Lovart</b><br><span class="zh">风格锚定、角色一致性、批量出图与筛选</span><span class="en">Style anchoring, character consistency, batch generation</span></div></div>
+      <div class="stack-row"><div class="lab zh">视频生成</div><div class="lab en">Video</div><div class="items"><b>Flow · libtv · anishort · musein · equai</b><br><span class="zh">图生视频、多镜连贯、竖屏重构图</span><span class="en">Image-to-video, shot continuity, vertical reframing</span></div></div>
+      <div class="stack-row"><div class="lab zh">代码与工程</div><div class="lab en">Code</div><div class="items"><b>Cursor · Claude · Codex · Antigravity · GitHub</b><br><span class="zh">three.js 场景、WebAudio 合成、静态部署</span><span class="en">three.js scenes, WebAudio synthesis, static deploys</span></div></div>
+      <div class="stack-row"><div class="lab zh">剪辑交付</div><div class="lab en">Delivery</div><div class="items"><b>剪映 / CapCut · Figma · Photoshop · Office</b><br><span class="zh">调色、字幕、配乐、多版本输出</span><span class="en">Grading, subtitles, sound, multi-version output</span></div></div>
+
+      <div class="flow">
+        <div class="step"><span class="i">01</span><span class="txt zh">先把需求翻译成一句能被看见的话——不是"拍个广告"，是"让人相信这东西装在他车上不会坏"。</span><span class="txt en">Turn the brief into one visible sentence — not "make an ad", but "make them trust this part won't fail under their car".</span></div>
+        <div class="step"><span class="i">02</span><span class="txt zh">写脚本、画分镜。这一步偷懒，后面全是返工。</span><span class="txt en">Script and storyboard. Skip this and everything downstream is rework.</span></div>
+        <div class="step"><span class="i">03</span><span class="txt zh">批量生成，然后大量地删。留下来的不到十分之一。</span><span class="txt en">Generate in bulk, then delete most of it. Under a tenth survives.</span></div>
+        <div class="step"><span class="i">04</span><span class="txt zh">剪辑、调色、配乐、字幕——成片的气质八成在这里定型。</span><span class="txt en">Edit, grade, score, subtitle — most of the film's character is decided here.</span></div>
+        <div class="step"><span class="i">05</span><span class="txt zh">同一个片子出横屏、竖屏、十五秒、六秒四个版本，才叫能投放。</span><span class="txt en">Landscape, vertical, 15s, 6s — four versions before it's actually runnable.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 + 联系 ===== -->
+<section id="contact">
+  <div class="eyebrow reveal">
+    <span class="num">08</span>
+    <span class="cn zh">关于与联系</span><span class="cn en">About &amp; contact</span>
+    <span class="en2">GET IN TOUCH</span>
+    <span class="ln"></span>
+  </div>
+
+  <div class="cv">
+    <div class="reveal">
+      <div class="cv-block">
+        <h4 class="zh">经历</h4><h4 class="en">EXPERIENCE</h4>
+        <div class="item"><span class="y">2025 —</span><span class="c"><b class="zh">AIGC 影像与品牌内容 · 独立创作</b><b class="en">AIGC visuals &amp; brand content · independent</b><span class="zh">TVC、IP 全案、外贸视觉、3D 互动作品，从脚本到成片一人跑完。</span><span class="en">TVCs, IP systems, export visuals, 3D interactive pieces — script to final cut, solo.</span></span></div>
+        <div class="item"><span class="y">2022 — 2025</span><span class="c"><b class="zh">制造业 · 品牌与外贸视觉</b><b class="en">Manufacturing · brand &amp; export visuals</b><span class="zh">画册、店铺视觉、场景详情页、展会物料，策划到出图全部上手。</span><span class="en">Brochures, storefront visuals, product pages, trade-show material — planning through artwork.</span></span></div>
+        <div class="item"><span class="y">2024 —</span><span class="c"><b class="zh">自媒体账号 · 内容与出镜</b><b class="en">Own channels · content &amp; on-camera</b><span class="zh">视频号、小红书、两个抖音号，选题、拍摄、口播、发布节奏一个人跑。</span><span class="en">WeChat Channels, Xiaohongshu, two Douyin handles — topic, shoot, talking head, cadence.</span></span></div>
+      </div>
+      <div class="cv-block">
+        <h4 class="zh">工作方式</h4><h4 class="en">HOW I WORK</h4>
+        <div class="item"><span class="y zh">一个人</span><span class="y en">Solo</span><span class="c"><span class="zh">脚本 → 生成 → 剪辑 → 多版本，中间不转包，也不等"这个要问外包"。</span><span class="en">Script, generation, edit, versioning — no handoffs, no waiting on an agency.</span></span></div>
+        <div class="item"><span class="y zh">先定一句</span><span class="y en">One line</span><span class="c"><span class="zh">开机前先把"要让人相信什么"写成一句话，写不出来就不开机。</span><span class="en">Before shooting, the brief becomes one sentence — or we don't start.</span></span></div>
+        <div class="item"><span class="y zh">能投放</span><span class="y en">Runnable</span><span class="c"><span class="zh">横屏、竖屏、15 秒、6 秒一次给齐，交的不是"参考图"。</span><span class="en">Landscape, vertical, 15s, 6s delivered together — not "reference images".</span></span></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="cv-block">
+        <h4 class="zh">正在找</h4><h4 class="en">LOOKING FOR</h4>
+        <div class="item"><span class="y zh">方向</span><span class="y en">Role</span><span class="c"><span class="zh">AIGC 内容制作 / AI 影像设计 / 品牌视觉 / 拍剪一体的新媒体运营</span><span class="en">AIGC content production, AI visual design, brand visuals, shoot-and-edit new media</span></span></div>
+        <div class="item"><span class="y zh">看重</span><span class="y en">Care about</span><span class="c"><span class="zh">团队里有成熟的导演或编导在带项目——能一起把片子做深，而不是只出图</span><span class="en">A team with a real director leading projects — depth over output volume</span></span></div>
+        <div class="item"><span class="y zh">城市</span><span class="y en">City</span><span class="c"><span class="zh">成都（可出差）</span><span class="en">Chengdu, open to travel</span></span></div>
+      </div>
+      <div class="cv-block">
+        <h4 class="zh">奖项</h4><h4 class="en">AWARDS</h4>
+        <div class="item"><span class="y">2026.11</span><span class="c"><b class="zh">「挑战吧！BUILDER」第 4 期 AI×硬件黑客松 · 季军</b><b class="en">Challenge BUILDER Vol.4 · 3rd place</b></span></div>
+        <div class="item"><span class="y">2026.11</span><span class="c"><b class="zh">2026「锦创杯」青年黑客松 · 三等奖</b><b class="en">Jinchuang Cup Youth Hackathon · 3rd prize</b></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <div class="contact-grid">
+      <div>
+        <h2 class="big zh" style="margin-bottom:26px">聊聊？<em>我随时能出片。</em></h2>
+        <h2 class="big en" style="margin-bottom:26px">Let's talk. <em>I can ship fast.</em></h2>
+        <div class="contact-tel">
+          <a href="tel:18215522820">182 1552 2820</a>
+        </div>
+        <div class="contact-info">
+          <a href="mailto:2027730266@qq.com">2027730266@qq.com</a>
+          <span class="zh">微信扫码 · 成都</span><span class="en">WeChat: scan the code · Chengdu</span>
+        </div>
+      </div>
+      <div class="qr">
+        <img src="assets/img/wechat-qr.png" alt="微信二维码">
+        <div class="t">
+          <b class="zh">扫码加微信</b><b class="en">Scan to add</b>
+          <span class="zh">备注「作品集」<br>我会尽快回。</span>
+          <span class="en">Note "portfolio"<br>and I'll reply quickly.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 叶有泽 · CHENGDU</span>
+    <span class="zh">本页影像由本人独立创作或参与创作</span>
+    <span class="en">All visuals here created or co-created by me</span>
+  </footer>
+</section>
+
+<!-- ===== 完整存档 ===== -->
+<section id="archive">
+  <div class="eyebrow reveal">
+    <span class="num">09</span>
+    <span class="cn zh">完整存档</span><span class="cn en">Full archive</span>
+    <span class="en2">106 PIECES</span>
+    <span class="ln"></span>
+  </div>
+  <h2 class="big reveal zh">每一类，<em>都挑了代表</em>。</h2>
+  <h2 class="big reveal en">One pick from <em>every series</em>.</h2>
+  <p class="lede reveal zh">精选八十件之外，每个系列再挑几件：角色三视图、设定卡、游戏 UI、海报、产品页、成片静帧。不是全堆，是每一条线都留个证据。</p>
+  <p class="lede reveal en">A handful from every series beyond the eighty picks — one proof per line of work.</p>
+
+  <div class="filters" id="filters2">
+    <button class="on" data-f="all"><span class="zh">全部</span><span class="en">All</span></button>
+    <button data-f="ip"><span class="zh">国潮 IP</span><span class="en">Guochao IP</span></button>
+    <button data-f="game"><span class="zh">游戏与角色</span><span class="en">Game &amp; character</span></button>
+    <button data-f="concept"><span class="zh">概念与海报</span><span class="en">Concept &amp; poster</span></button>
+    <button data-f="trade"><span class="zh">外贸与店铺</span><span class="en">Export</span></button>
+    <button data-f="brand"><span class="zh">画册</span><span class="en">Brochure</span></button>
+    <button data-f="film"><span class="zh">影像帧</span><span class="en">Film stills</span></button>
+    <button data-f="self"><span class="zh">写真</span><span class="en">Portrait</span></button>
+  </div>
+
+  <div id="archiveRoot">
+  <div class="wsep" data-cat="ip"><b>锦江月·诗会 · 主视觉</b><em>Jinjiang Moon · key visuals</em><i>10</i></div>
+  <div class="wall">
+    <figure data-cat="ip" style="aspect-ratio:0.75"><img src="assets/img/g/g001.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.832"><img src="assets/img/g/g008.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g016.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g023.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.4"><img src="assets/img/g/g031.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.4"><img src="assets/img/g/g039.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.4"><img src="assets/img/g/g046.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.497"><img src="assets/img/g/g054.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g061.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g069.webp" alt="锦江月·诗会 · 主视觉" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主视觉</span><span class="en">Jinjiang Moon · key visuals</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="ip"><b>锦江月·诗会 · 主办方 IP</b><em>Jinjiang Moon · event IP</em><i>5</i></div>
+  <div class="wall">
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g077.webp" alt="锦江月·诗会 · 主办方 IP" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主办方 IP</span><span class="en">Jinjiang Moon · event IP</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g080.webp" alt="锦江月·诗会 · 主办方 IP" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主办方 IP</span><span class="en">Jinjiang Moon · event IP</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g084.webp" alt="锦江月·诗会 · 主办方 IP" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主办方 IP</span><span class="en">Jinjiang Moon · event IP</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g088.webp" alt="锦江月·诗会 · 主办方 IP" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主办方 IP</span><span class="en">Jinjiang Moon · event IP</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g092.webp" alt="锦江月·诗会 · 主办方 IP" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 主办方 IP</span><span class="en">Jinjiang Moon · event IP</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="ip"><b>锦江月·诗会 · 视觉延展</b><em>Jinjiang Moon · extensions</em><i>10</i></div>
+  <div class="wall">
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g096.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g103.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g110.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.461"><img src="assets/img/g/g117.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g124.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.783"><img src="assets/img/g/g139.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.783"><img src="assets/img/g/g146.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.812"><img src="assets/img/g/g153.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.791"><img src="assets/img/g/g160.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.568"><img src="assets/img/g/g167.webp" alt="锦江月·诗会 · 视觉延展" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 视觉延展</span><span class="en">Jinjiang Moon · extensions</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="ip"><b>锦江月·诗会 · 角色与场景</b><em>Jinjiang Moon · characters</em><i>11</i></div>
+  <div class="wall">
+    <figure data-cat="ip" style="aspect-ratio:0.473"><img src="assets/img/g/g175.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.475"><img src="assets/img/g/g182.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.497"><img src="assets/img/g/g189.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.75"><img src="assets/img/g/g196.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g204.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g211.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g218.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.778"><img src="assets/img/g/g225.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.031"><img src="assets/img/g/g233.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.561"><img src="assets/img/g/g240.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g247.webp" alt="锦江月·诗会 · 角色与场景" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 角色与场景</span><span class="en">Jinjiang Moon · characters</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="ip"><b>锦江月·诗会 · 补充设定</b><em>Jinjiang Moon · extra sheets</em><i>7</i></div>
+  <div class="wall">
+    <figure data-cat="ip" style="aspect-ratio:0.668"><img src="assets/img/g/g255.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.596"><img src="assets/img/g/g260.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.596"><img src="assets/img/g/g265.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g270.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.497"><img src="assets/img/g/g276.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:1.0"><img src="assets/img/g/g281.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+    <figure data-cat="ip" style="aspect-ratio:0.591"><img src="assets/img/g/g286.webp" alt="锦江月·诗会 · 补充设定" loading="lazy"><figcaption><span class="zh">锦江月·诗会 · 补充设定</span><span class="en">Jinjiang Moon · extra sheets</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="game"><b>龙虾部落 · 游戏视觉</b><em>Lobster Tribe · game art</em><i>6</i></div>
+  <div class="wall">
+    <figure data-cat="game" style="aspect-ratio:1.778"><img src="assets/img/g/g292.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:0.668"><img src="assets/img/g/g296.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:2.036"><img src="assets/img/g/g300.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:0.668"><img src="assets/img/g/g304.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:1.778"><img src="assets/img/g/g308.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:0.839"><img src="assets/img/g/g312.webp" alt="龙虾部落 · 游戏视觉" loading="lazy"><figcaption><span class="zh">龙虾部落 · 游戏视觉</span><span class="en">Lobster Tribe · game art</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="concept"><b>舒舒 · 概念人像</b><em>Shushu · concept portraits</em><i>4</i></div>
+  <div class="wall">
+    <figure data-cat="concept" style="aspect-ratio:0.561"><img src="assets/img/g/g316.webp" alt="舒舒 · 概念人像" loading="lazy"><figcaption><span class="zh">舒舒 · 概念人像</span><span class="en">Shushu · concept portraits</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.562"><img src="assets/img/g/g318.webp" alt="舒舒 · 概念人像" loading="lazy"><figcaption><span class="zh">舒舒 · 概念人像</span><span class="en">Shushu · concept portraits</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.582"><img src="assets/img/g/g321.webp" alt="舒舒 · 概念人像" loading="lazy"><figcaption><span class="zh">舒舒 · 概念人像</span><span class="en">Shushu · concept portraits</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.562"><img src="assets/img/g/g324.webp" alt="舒舒 · 概念人像" loading="lazy"><figcaption><span class="zh">舒舒 · 概念人像</span><span class="en">Shushu · concept portraits</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="concept"><b>AI 概念图 · 人像与场景</b><em>AI concept · portraits & scenes</em><i>13</i></div>
+  <div class="wall">
+    <figure data-cat="concept" style="aspect-ratio:0.75"><img src="assets/img/g/g352.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.562"><img src="assets/img/g/g362.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.806"><img src="assets/img/g/g372.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.668"><img src="assets/img/g/g382.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.497"><img src="assets/img/g/g392.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.75"><img src="assets/img/g/g402.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.668"><img src="assets/img/g/g412.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.573"><img src="assets/img/g/g422.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g432.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.668"><img src="assets/img/g/g442.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.497"><img src="assets/img/g/g452.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.75"><img src="assets/img/g/g462.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g472.webp" alt="AI 概念图 · 人像与场景" loading="lazy"><figcaption><span class="zh">AI 概念图 · 人像与场景</span><span class="en">AI concept · portraits & scenes</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="concept"><b>海报与提案版式</b><em>Posters & decks</em><i>5</i></div>
+  <div class="wall">
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g490.webp" alt="海报与提案版式" loading="lazy"><figcaption><span class="zh">海报与提案版式</span><span class="en">Posters & decks</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g494.webp" alt="海报与提案版式" loading="lazy"><figcaption><span class="zh">海报与提案版式</span><span class="en">Posters & decks</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g499.webp" alt="海报与提案版式" loading="lazy"><figcaption><span class="zh">海报与提案版式</span><span class="en">Posters & decks</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g503.webp" alt="海报与提案版式" loading="lazy"><figcaption><span class="zh">海报与提案版式</span><span class="en">Posters & decks</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.778"><img src="assets/img/g/g507.webp" alt="海报与提案版式" loading="lazy"><figcaption><span class="zh">海报与提案版式</span><span class="en">Posters & decks</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="game"><b>龙虾纪元 · 觉醒图</b><em>Lobster Era · awakening</em><i>3</i></div>
+  <div class="wall">
+    <figure data-cat="game" style="aspect-ratio:1.0"><img src="assets/img/g/g512.webp" alt="龙虾纪元 · 觉醒图" loading="lazy"><figcaption><span class="zh">龙虾纪元 · 觉醒图</span><span class="en">Lobster Era · awakening</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:1.0"><img src="assets/img/g/g513.webp" alt="龙虾纪元 · 觉醒图" loading="lazy"><figcaption><span class="zh">龙虾纪元 · 觉醒图</span><span class="en">Lobster Era · awakening</span></figcaption></figure>
+    <figure data-cat="game" style="aspect-ratio:0.571"><img src="assets/img/g/g514.webp" alt="龙虾纪元 · 觉醒图" loading="lazy"><figcaption><span class="zh">龙虾纪元 · 觉醒图</span><span class="en">Lobster Era · awakening</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="concept"><b>模型直出 · 质感试验</b><em>Model output · material tests</em><i>3</i></div>
+  <div class="wall">
+    <figure data-cat="concept" style="aspect-ratio:1.0"><img src="assets/img/g/g516.webp" alt="模型直出 · 质感试验" loading="lazy"><figcaption><span class="zh">模型直出 · 质感试验</span><span class="en">Model output · material tests</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:1.497"><img src="assets/img/g/g518.webp" alt="模型直出 · 质感试验" loading="lazy"><figcaption><span class="zh">模型直出 · 质感试验</span><span class="en">Model output · material tests</span></figcaption></figure>
+    <figure data-cat="concept" style="aspect-ratio:0.668"><img src="assets/img/g/g522.webp" alt="模型直出 · 质感试验" loading="lazy"><figcaption><span class="zh">模型直出 · 质感试验</span><span class="en">Model output · material tests</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="film"><b>影像帧 · 一路向北</b><em>Film stills · Way to AGI</em><i>8</i></div>
+  <div class="wall">
+    <figure data-cat="film" style="aspect-ratio:1.0"><img src="assets/img/g/g525.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g530.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.497"><img src="assets/img/g/g535.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.497"><img src="assets/img/g/g540.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.713"><img src="assets/img/g/g545.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g550.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g555.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.0"><img src="assets/img/g/g560.webp" alt="影像帧 · 一路向北" loading="lazy"><figcaption><span class="zh">影像帧 · 一路向北</span><span class="en">Film stills · Way to AGI</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="film"><b>影像帧 · 分镜与场景</b><em>Film stills · storyboards</em><i>5</i></div>
+  <div class="wall">
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g568.webp" alt="影像帧 · 分镜与场景" loading="lazy"><figcaption><span class="zh">影像帧 · 分镜与场景</span><span class="en">Film stills · storyboards</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g572.webp" alt="影像帧 · 分镜与场景" loading="lazy"><figcaption><span class="zh">影像帧 · 分镜与场景</span><span class="en">Film stills · storyboards</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g576.webp" alt="影像帧 · 分镜与场景" loading="lazy"><figcaption><span class="zh">影像帧 · 分镜与场景</span><span class="en">Film stills · storyboards</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.778"><img src="assets/img/g/g579.webp" alt="影像帧 · 分镜与场景" loading="lazy"><figcaption><span class="zh">影像帧 · 分镜与场景</span><span class="en">Film stills · storyboards</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.0"><img src="assets/img/g/g583.webp" alt="影像帧 · 分镜与场景" loading="lazy"><figcaption><span class="zh">影像帧 · 分镜与场景</span><span class="en">Film stills · storyboards</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="film"><b>影像帧 · 产品试验</b><em>Film stills · product tests</em><i>2</i></div>
+  <div class="wall">
+    <figure data-cat="film" style="aspect-ratio:0.75"><img src="assets/img/g/g592.webp" alt="影像帧 · 产品试验" loading="lazy"><figcaption><span class="zh">影像帧 · 产品试验</span><span class="en">Film stills · product tests</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.0"><img src="assets/img/g/g617.webp" alt="影像帧 · 产品试验" loading="lazy"><figcaption><span class="zh">影像帧 · 产品试验</span><span class="en">Film stills · product tests</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="film"><b>影像帧 · 暗调试验</b><em>Film stills · dark tests</em><i>3</i></div>
+  <div class="wall">
+    <figure data-cat="film" style="aspect-ratio:0.666"><img src="assets/img/g/g622.webp" alt="影像帧 · 暗调试验" loading="lazy"><figcaption><span class="zh">影像帧 · 暗调试验</span><span class="en">Film stills · dark tests</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.497"><img src="assets/img/g/g623.webp" alt="影像帧 · 暗调试验" loading="lazy"><figcaption><span class="zh">影像帧 · 暗调试验</span><span class="en">Film stills · dark tests</span></figcaption></figure>
+    <figure data-cat="film" style="aspect-ratio:1.497"><img src="assets/img/g/g625.webp" alt="影像帧 · 暗调试验" loading="lazy"><figcaption><span class="zh">影像帧 · 暗调试验</span><span class="en">Film stills · dark tests</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="trade"><b>商业海报 · 产品与场景</b><em>Commercial posters · product</em><i>4</i></div>
+  <div class="wall">
+    <figure data-cat="trade" style="aspect-ratio:0.996"><img src="assets/img/g/g627.webp" alt="商业海报 · 产品与场景" loading="lazy"><figcaption><span class="zh">商业海报 · 产品与场景</span><span class="en">Commercial posters · product</span></figcaption></figure>
+    <figure data-cat="trade" style="aspect-ratio:1.009"><img src="assets/img/g/g631.webp" alt="商业海报 · 产品与场景" loading="lazy"><figcaption><span class="zh">商业海报 · 产品与场景</span><span class="en">Commercial posters · product</span></figcaption></figure>
+    <figure data-cat="trade" style="aspect-ratio:1.789"><img src="assets/img/g/g636.webp" alt="商业海报 · 产品与场景" loading="lazy"><figcaption><span class="zh">商业海报 · 产品与场景</span><span class="en">Commercial posters · product</span></figcaption></figure>
+    <figure data-cat="trade" style="aspect-ratio:1.789"><img src="assets/img/g/g641.webp" alt="商业海报 · 产品与场景" loading="lazy"><figcaption><span class="zh">商业海报 · 产品与场景</span><span class="en">Commercial posters · product</span></figcaption></figure>
+  </div>
+  <div class="wsep" data-cat="self"><b>写真 · 现场</b><em>Portraits · on set</em><i>7</i></div>
+  <div class="wall">
+    <figure data-cat="self" style="aspect-ratio:0.668"><img src="assets/img/g/g687.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:0.668"><img src="assets/img/g/g692.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:0.668"><img src="assets/img/g/g698.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:1.778"><img src="assets/img/g/g703.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:0.693"><img src="assets/img/g/g709.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:1.0"><img src="assets/img/g/g714.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+    <figure data-cat="self" style="aspect-ratio:1.0"><img src="assets/img/g/g720.webp" alt="写真 · 现场" loading="lazy"><figcaption><span class="zh">写真 · 现场</span><span class="en">Portraits · on set</span></figcaption></figure>
+  </div>
+  </div>
+</section>
+
+<!-- 灯箱 -->
+<div id="lb"><span class="x">×</span><img id="lbImg" alt=""><span class="n" id="lbN"></span></div>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var btn=document.getElementById('langBtn'), txt=document.getElementById('langTxt');
+  btn.addEventListener('click',function(){
+    var en = html.getAttribute('lang')!=='en';
+    html.setAttribute('lang', en?'en':'zh');
+    txt.textContent = en?'中文':'EN';
+  });
+
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+    var hd=document.getElementById('hd');
+    var darkZones=[document.getElementById('awards'),document.getElementById('screen')];
+    var y=60, dark=false;
+    for(var i=0;i<darkZones.length;i++){
+      var r=darkZones[i].getBoundingClientRect();
+      if(r.top<y && r.bottom>y) dark=true;
+    }
+    hd.classList.toggle('dark',dark);
+    hd.classList.toggle('solid',!dark && window.scrollY>window.innerHeight*0.7);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var figs=[].slice.call(document.querySelectorAll('#wallRoot figure, #archiveRoot figure'));
+  var seps=[].slice.call(document.querySelectorAll('#wallRoot .wsep, #archiveRoot .wsep'));
+  function applyFilter(f){
+    figs.forEach(function(fig){
+      fig.classList.toggle('hide', f!=='all' && fig.getAttribute('data-cat')!==f);
+    });
+    seps.forEach(function(s){
+      var c=s.getAttribute('data-cat');
+      if(c) s.classList.toggle('hide', f!=='all' && c!==f);
+    });
+    document.querySelectorAll('#filters button, #filters2 button').forEach(function(x){
+      x.classList.toggle('on', x.getAttribute('data-f')===f);
+    });
+  }
+  ['filters','filters2'].forEach(function(id){
+    var box=document.getElementById(id); if(!box) return;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      applyFilter(b.getAttribute('data-f'));
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbN=document.getElementById('lbN');
+  ['wallRoot','archiveRoot'].forEach(function(id){
+    var grid=document.getElementById(id); if(!grid) return;
+    grid.addEventListener('click',function(e){
+      var fig=e.target.closest('figure'); if(!fig) return;
+      var img=fig.querySelector('img');
+      lbImg.src=img.src; lbN.textContent=img.getAttribute('alt')||'';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); lbImg.src=''; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ lb.classList.remove('on'); lbImg.src=''; } });
+
+  document.querySelectorAll('.film').forEach(function(f){
+    f.addEventListener('click',function(e){
+      if(e.target.tagName==='VIDEO') return;
+      if(f.classList.contains('playing')) return;
+      f.classList.add('playing');
+      var v=f.querySelector('video');
+      if(v){ v.play(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
